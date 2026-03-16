@@ -1,0 +1,180 @@
+@import url('https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  font-family: Inter, sans-serif;
+  font-feature-settings: 'liga' 1, 'calt' 1;
+}
+
+@supports (font-variation-settings: normal) {
+  :root {
+    font-family: InterVariable, sans-serif;
+  }
+}
+
+::selection {
+  background: rgba(255, 255, 255, 0.2);
+  color: #e0e0e0;
+  backdrop-filter: blur(4px);
+}
+
+body {
+  background-image: url('/assets/bk.svg');
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-color: #131313;
+  color: #fff;
+  text-align: center;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  font-family: InterVariable, sans-serif;
+  overflow-x: hidden;
+  overflow-y: auto;
+  position: relative;
+}
+
+body::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to bottom, rgba(10, 10, 10, 0.938), transparent 200px);
+  pointer-events: none;
+  z-index: 1;
+}
+
+
+html,
+#__next {
+  height: 100%;
+  margin: 0;
+}
+
+#__next {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+main {
+  flex: 1;
+}
+
+a {
+  text-decoration: none;
+}
+
+::-webkit-scrollbar {
+  width: .6vw;
+  height: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: #131313;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: #fe0000;
+  border-radius: 1vw;
+}
+
+.descriptor {
+  margin-top: 8vw;
+  margin-bottom: 1.5vw;
+  font-family: InterVariable, sans-serif;
+  font-size: .85vw;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+}
+
+.descriptor h1 {
+  width: 33vw;
+  line-height: 2vw;
+}
+
+.about {
+  width: 38vw;
+  margin-left: 31vw;
+  margin-top: 7vw;
+  padding-bottom: .6vw;
+}
+
+.about h1 {
+  font-size: 2.5vw;
+  margin-bottom: .5vw;
+  font-family: InterVariable, sans-serif;
+}
+
+.about p {
+  font-size: 1vw;
+  margin-bottom: 1vw;
+  color: #c7c7c7;
+}
+
+.about p a {
+  color: #258bff;
+  font-weight: 600;
+}
+
+.not-found {
+  color: #ffffff;
+}
+
+@media only screen and (max-width: 600px) {
+  body {
+    background-image:none;
+    background-color: #131313;
+    color: #fff;
+    text-align: center;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    font-family: InterVariable, sans-serif;
+    overflow-x: hidden;
+    overflow-y: auto;
+    position: relative;
+  }
+
+  .descriptor {
+    margin-top: 25vw;
+    margin-bottom: 4vw;
+    font-family: InterVariable, sans-serif;
+    font-size: 3.5vw;
+  }
+
+  .descriptor h1 {
+    width: 90vw;
+    line-height: 8vw;
+    margin-top: 1vw;
+  }
+
+  .about {
+    width: 90vw;
+    margin-left: 5vw;
+    margin-top: 25vw;
+    padding-bottom: 3vw;
+  }
+
+  .about h1 {
+    font-size: 6vw;
+    margin-bottom: .5vw;
+    font-family: InterVariable, sans-serif;
+  }
+
+  .about p {
+    font-size: 4vw;
+    margin-bottom: 1vw;
+    color: #c7c7c7;
+  }
+}

@@ -1,0 +1,300 @@
+/* ===========================
+   Demo Section (CanvasHack)
+   File: src/components/DemoSection.css
+   =========================== */
+
+/* --- Section shell --- */
+.chs-demo {
+    width: 100%;
+    padding: 4rem 1.25rem 4rem;
+    border-top: 1px solid #181818;
+    box-shadow: inset 0 0 20px #161616;
+    background: #141414;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border-top: 1px solid #1f1f1fd2;
+}
+
+/* --- Header --- */
+.chs-demo__head {
+    max-width: 60rem;
+    text-align: center;
+    margin: 0 auto .75rem;
+}
+
+/* Eyebrow row */
+.chs-demo__eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: .6rem;
+    color: #d9d9d9;
+    font-weight: 500;
+    font-size: .9rem;
+    background: #151515;
+    border: 1px solid #202020;
+    border-radius: 999px;
+    padding: .42rem .9rem .42rem .5rem;
+    box-shadow: 0 0 15px #0f0f0f, inset 0 0 10px #1c1c1c;
+    letter-spacing: .1px;
+    text-shadow: 0 0 8px #0a0a0a;
+}
+
+/* PROOF tag */
+.chs-tag {
+    display: inline-flex;
+    align-items: center;
+    height: 1.45rem;
+    padding: 0 .55rem;
+    border-radius: 999px;
+    background: #00e81f4d;
+    color: #a3e2a1;
+    font-weight: 700;
+    text-shadow: 0 0 5px #045204bb;
+    border: 1px solid #12a00d40;
+}
+
+/* tiny glowing dot separator */
+.chs-dot {
+    width: .42rem;
+    height: .42rem;
+    border-radius: 999px;
+    background: #ff3155;
+    box-shadow:
+        0 0 0 .12rem rgba(232, 0, 49, .25),
+        0 0 .5rem rgba(232, 0, 49, .5);
+}
+
+/* Title & sub */
+.chs-demo__title {
+    margin-top: .85rem;
+    font-size: clamp(1.55rem, 2.8vw, 2.1rem);
+    font-weight: 700;
+    letter-spacing: -.02em;
+    text-shadow: 0 0 10px #0c0c0c;
+}
+
+.chs-demo__title span {
+    text-decoration: underline;
+    color: #e80031;
+}
+
+.chs-demo__sub {
+    margin: .55rem auto 0;
+    max-width: 44rem;
+    color: #c9c9c9;
+    font-size: 1rem;
+}
+
+/* --- Card & video frame --- */
+/* Smaller preview for hierarchy vs features */
+.chs-demo__card {
+    width: 100%;
+    max-width: 54rem;
+    margin: 1.6rem auto 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: .9rem;
+}
+
+.chs-demo__frame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 1.6rem;
+    overflow: hidden;
+    border: 3px solid #1f1f1f;
+    box-shadow:
+        inset 0 0 10px #0e0e0e,
+        0 0 10px #121212;
+}
+
+.chs-demo__frame iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+.chs-demo__frameGlow {
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: inset 0 0 28px rgba(90, 90, 90, .22);
+}
+
+/* --- Unique button system (no collisions) --- */
+.chs-demo__cta {
+    display: flex;
+    gap: .6rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: .1rem;
+}
+
+.chs-btn {
+    --ring: #ff5977;
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    padding: .72rem 1.1rem;
+    font-weight: 700;
+    letter-spacing: .1px;
+    border-radius: 1rem;
+    text-decoration: none;
+    transition: transform .12s ease, filter .18s ease, box-shadow .18s ease;
+    border: 2px solid transparent;
+    will-change: transform, filter;
+}
+
+.chs-btn i {
+    font-size: .95rem;
+}
+
+.chs-btn--primary {
+    position: relative;
+    background: #e80031;
+    color: #ffe9e9;
+    border-color: #a00d0d;
+    box-shadow:
+        inset 0 0 15px #6d0202a1,
+        inset 0 -40px 40px -30px rgba(114, 4, 4, .95),
+        0 0 10px #141414;
+}
+
+.chs-btn--primary:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.02);
+}
+
+.chs-btn--ghost {
+    background: #252525f1;
+    color: #cfcfcf;
+    border-color: #3f3f3f;
+    box-shadow:
+        inset 0 0 15px #131313,
+        inset 0 -30px 30px -30px rgba(14, 14, 14, .8),
+        0 0 10px #141414;
+}
+
+.chs-btn--ghost:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.06);
+}
+
+/* --- Footer chip --- */
+.chs-demo__foot {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+/* Neutral chip text */
+.chs-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  color: #e0e0e0;
+  font-size: .95rem;
+  padding: 0;                  /* no padding */
+  border-radius: 0;            /* no pill edges */
+  background: transparent;     /* remove background */
+  box-shadow: none;     
+  margin-top: .4rem;       /* remove box shadow */
+  text-align: center;
+  justify-content: center;
+}
+
+/* Red inline link with icon */
+.chs-chip__link {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  color: #e80031;                  /* brand red */
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(232, 0, 49, .45);
+  transition: color .2s ease, border-color .2s ease, transform .12s ease;
+  white-space: nowrap;
+}
+
+.chs-chip__link:hover {
+  color: #ca002c;
+  border-bottom-color: rgba(175, 0, 38, 0.45);
+}
+
+.chs-chip__link i {
+  margin-left: -.2rem;
+}
+
+/* mobile: avoid squish/wrap weirdness */
+@media (max-width: 600px) {
+  .chs-chip {
+    font-size: .8rem;
+    line-height: 1.35;
+    flex-wrap: wrap;
+    gap: .25rem .35rem;
+    text-align: center;
+  }
+  .chs-chip__link {
+    white-space: normal;
+    font-weight: 500;
+  }
+}
+
+/* --- Responsive --- */
+@media (max-width: 900px) {
+    .chs-demo {
+        padding: 3rem 0 2rem;
+    }
+
+    .chs-demo__sub {
+        font-size: 1rem;
+    }
+
+    .chs-demo__card {
+        max-width: 90vw;
+    }
+}
+
+@media (max-width: 600px) {
+    .chs-demo {
+        padding: 3rem 0  3rem;
+    }
+
+    .chs-demo__eyebrow {
+        font-size: .9rem;
+        padding: .46rem .75rem .46rem .5rem;
+    }
+
+    .chs-tag {
+        height: 1.4rem;
+        padding: 0 .5rem;
+    }
+
+    .chs-demo__title {
+        font-size: 7vw;
+        margin-top: 1.5rem;
+        line-height: 1.15;
+        width: 80%;
+        margin-left: 10%;
+    }
+
+    .chs-demo__sub {
+        font-size: .96rem;
+        margin-top: 1.5rem;
+    }
+
+    .chs-demo__card {
+        margin-top: 1rem !important;
+    }
+
+    .chs-btn {
+        width: 100%;
+        justify-content: center;
+        padding: .95rem 1.1rem;
+    }
+}

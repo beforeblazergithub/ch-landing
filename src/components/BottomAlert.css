@@ -1,0 +1,224 @@
+.bottomAlert {
+    background-color: transparent;
+    height: 16vw;
+    z-index: 999;
+    display: flex;
+    justify-content: center;
+    position: absolute;
+    width: 100%;
+    margin-top: -38vw;
+}
+
+.bottomAlert .ba {
+    position: absolute;
+    width: calc(60% - 10vw);
+    border-radius: 3vw;
+    background:
+        /* Diagonal repeating lines */
+        repeating-linear-gradient(135deg,
+            rgba(255, 255, 255, 0.05) 0px,
+            rgba(255, 255, 255, 0.05) 2px,
+            transparent 2px,
+            transparent 16px),
+        linear-gradient(135deg, #e80031, #a00d0d);
+    padding: 2vw 5vw;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 16vw;
+    gap: 3vw;
+    box-shadow: 0px 0px 12px #0e0e0e, inset 0 0 15px #141414;
+    overflow: hidden;
+}
+
+.bottomAlert .ba .ba-content {
+    width: 65vw;
+    display: flex;
+    flex-direction: column;
+    align-items: last baseline;
+    gap: 1vw;
+}
+
+.bottomAlert .ba .ba-content h1 {
+    text-align: left;
+    font-size: 2.5vw;
+    line-height: 2.4vw;
+    font-weight: 700;
+    text-shadow: 0 0 15px #0f0f0f80;
+}
+
+.bottomAlert .ba .ba-content p {
+    text-align: left;
+    color: #ffffffbb;
+    font-size: 1vw;
+    font-weight: 500;
+    text-shadow: 0 0 15px #0f0f0f80;
+}
+
+.bottomAlert .ba .ba-content .flex-button a button {
+    border-radius: 50vw;
+    display: flex;
+    align-items: center;
+    border: none;
+    color: #fff;
+    text-shadow: 0 0 10px #0f0f0ff6;
+    font-family: InterVariable, sans-serif;
+    font-weight: 600;
+    font-size: 1vw;
+    padding: .8vw 1.6vw;
+    margin-top: .4vw;
+    transition: all .2s ease;
+    cursor: pointer;
+    background-color: #1d1d1d;
+    box-shadow: 0 0 10px #111111, inset 0 0 10px #0e0e0e, inset 0 -40px 40px -30px rgba(12, 12, 12, 0.959);
+}
+
+.bottomAlert .ba .ba-content .flex-button a button i {
+    margin-left: .3vw;
+    font-size: .9vw;
+}
+
+.bottomAlert .ba .ba-content .flex-button a button:hover {
+    background-color: #1a1a1a;
+    color: #e2e2e2;
+    transition: all .2s ease;
+}
+
+.bottomAlert .ba .ba-image {
+    position: relative;
+    overflow: hidden;
+    margin-top: 1.5vw;
+    width: 40vw;
+    height: 19vw;
+    border-radius: 1.5vw 1.5vw 0 0;
+    user-select: none;
+    box-shadow: 0 0 15px #0f0f0fa1;
+}
+
+.bottomAlert .ba .ba-image::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: inset 0 0 30px #5a5a5af1;
+    pointer-events: none;
+    /* don’t block clicks */
+}
+
+.bottomAlert .ba .ba-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    animation: zoomInOut 8s ease-in-out infinite;
+}
+
+@keyframes zoomInOut {
+    0% {
+        transform: scale(1);
+    }
+
+    30% {
+        transform: scale(1.2) translateY(-10px);
+    }
+
+    70% {
+        transform: scale(1.2) translateY(-8px);
+    }
+
+    90% {
+        transform: scale(1);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+@media (max-width: 600px) {
+    .bottomAlert {
+        position: static;
+        /* out of absolute flow so it fits naturally */
+        width: 92%;
+        margin-top:26rem;
+        padding: 0 4vw 6vw;
+        margin-bottom: -5rem;
+        /* breathing room around the card */
+        height: auto;
+        z-index: 5;
+    }
+
+    .bottomAlert .ba {
+        position: relative;
+        width: 100%;
+        height: auto;
+        border-radius: 9vw;
+        padding: 7.2vw 5vw;
+        gap: 4vw;
+        display: flex;
+        flex-direction: column;
+        /* stack */
+        align-items: center;
+        box-shadow: 0 6px 24px rgba(0, 0, 0, .4), inset 0 0 12px #141414;
+    }
+
+    /* Image first on mobile */
+    .bottomAlert .ba .ba-image {
+        order: -1;
+        width: 95%;
+        margin: 0;
+        height: auto;
+        aspect-ratio: 16 / 9;
+        border-radius: 2rem;
+        overflow: hidden;
+        box-shadow: 0 10px 22px rgba(0, 0, 0, .35);
+    }
+
+    .bottomAlert .ba .ba-image::after {
+        box-shadow: inset 0 0 24px rgba(0, 0, 0, .6);
+    }
+
+    .bottomAlert .ba .ba-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        /* smoother loop */
+    }
+
+    .bottomAlert .ba .ba-content {
+        width: 100%;
+        align-items: center;
+        gap: 2.8vw;
+    }
+
+    .bottomAlert .ba .ba-content h1 {
+        text-align: left;
+        font-size: clamp(18px, 6.2vw, 24px);
+        line-height: 1.1;
+        letter-spacing: 0.2px;
+        text-shadow: 0 0 10px rgba(15, 15, 15, .5);
+        margin-top: .4rem;
+        text-align: center;
+    }
+
+    .bottomAlert .ba .ba-content p {
+        text-align: center;
+        color: #fffb;
+        font-size: clamp(13px, 3.8vw, 15px);
+        line-height: 1.35;
+        font-weight: 500;
+        margin: 0;
+    }
+
+    .bottomAlert .ba .ba-content .flex-button a button {
+        width: 100%;
+        /* full-width CTA */
+        font-size: clamp(16px, 4.5vw, 18px);
+        padding: 3.8vw 6vw;
+        border-radius: 999px;
+    }
+
+    .bottomAlert .ba .ba-content .flex-button a button i {
+        margin-left: 1vw;
+        font-size: clamp(14px, 4vw, 16px);
+    }
+}
